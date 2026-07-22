@@ -1,0 +1,542 @@
+{
+  "settings": {
+    "languages": [
+      "id"
+    ],
+    "tag": "nlp",
+    "threshold": 0.5,
+    "autoLoad": true,
+    "autoSave": true,
+    "modelFileName": "model.nlp",
+    "executeActionsBeforeAnswers": false,
+    "calculateSentiment": true
+  },
+  "nluManager": {
+    "settings": {
+      "tag": "nlu-manager"
+    },
+    "locales": [
+      "id"
+    ],
+    "languageNames": {},
+    "domainManagers": {
+      "id": {
+        "settings": {
+          "locale": "id",
+          "trainByDomain": false,
+          "tag": "domain-manager-id",
+          "nluByDomain": {
+            "default": {
+              "className": "NeuralNlu",
+              "settings": {}
+            }
+          },
+          "useStemDict": true
+        },
+        "stemDict": {
+          "halo": {
+            "intent": "sapaan",
+            "domain": "default"
+          },
+          "ping": {
+            "intent": "sapaan",
+            "domain": "default"
+          },
+          "p": {
+            "intent": "sapaan",
+            "domain": "default"
+          },
+          "pagi,selamat": {
+            "intent": "sapaan",
+            "domain": "default"
+          },
+          "bot": {
+            "intent": "sapaan",
+            "domain": "default"
+          },
+          "buka,jam,pos": {
+            "intent": "info_jam",
+            "domain": "default"
+          },
+          "ambil,bisa,kapan,paket": {
+            "intent": "info_jam",
+            "domain": "default"
+          },
+          "apa,buka,jam,pos,sampa,satpam": {
+            "intent": "info_jam",
+            "domain": "default"
+          },
+          "atas,cek,nama,paket": {
+            "intent": "cek_paket",
+            "domain": "default"
+          },
+          "ada,buat,nggak,paket": {
+            "intent": "cek_paket",
+            "domain": "default"
+          },
+          "cari,paket,tolong": {
+            "intent": "cek_paket",
+            "domain": "default"
+          },
+          "belum,paket,sampa,udah": {
+            "intent": "cek_paket",
+            "domain": "default"
+          }
+        },
+        "intentDict": {
+          "sapaan": "default",
+          "info_jam": "default",
+          "cek_paket": "default"
+        },
+        "sentences": [
+          {
+            "domain": "default",
+            "utterance": "halo",
+            "intent": "sapaan"
+          },
+          {
+            "domain": "default",
+            "utterance": "ping",
+            "intent": "sapaan"
+          },
+          {
+            "domain": "default",
+            "utterance": "p",
+            "intent": "sapaan"
+          },
+          {
+            "domain": "default",
+            "utterance": "selamat pagi",
+            "intent": "sapaan"
+          },
+          {
+            "domain": "default",
+            "utterance": "bot",
+            "intent": "sapaan"
+          },
+          {
+            "domain": "default",
+            "utterance": "jam buka pos",
+            "intent": "info_jam"
+          },
+          {
+            "domain": "default",
+            "utterance": "kapan bisa ambil paket",
+            "intent": "info_jam"
+          },
+          {
+            "domain": "default",
+            "utterance": "pos satpam buka sampai jam berapa",
+            "intent": "info_jam"
+          },
+          {
+            "domain": "default",
+            "utterance": "cek paket atas nama",
+            "intent": "cek_paket"
+          },
+          {
+            "domain": "default",
+            "utterance": "ada paket nggak buat",
+            "intent": "cek_paket"
+          },
+          {
+            "domain": "default",
+            "utterance": "tolong cari paket",
+            "intent": "cek_paket"
+          },
+          {
+            "domain": "default",
+            "utterance": "paketku udah sampai belum",
+            "intent": "cek_paket"
+          }
+        ],
+        "domains": {
+          "master_domain": {
+            "settings": {
+              "locale": "id",
+              "tag": "nlu-id",
+              "keepStopwords": true,
+              "nonefeatureValue": 1,
+              "nonedeltaMultiplier": 1.2,
+              "spellCheck": false,
+              "spellCheckDistance": 1,
+              "filterZeros": true,
+              "log": true
+            },
+            "features": {
+              "halo": 1,
+              "ping": 1,
+              "p": 1,
+              "selamat": 1,
+              "pagi": 1,
+              "bot": 1,
+              "jam": 1,
+              "buka": 1,
+              "pos": 1,
+              "kapan": 1,
+              "bisa": 1,
+              "ambil": 1,
+              "paket": 1,
+              "satpam": 1,
+              "sampa": 1,
+              "apa": 1,
+              "cek": 1,
+              "atas": 1,
+              "nama": 1,
+              "ada": 1,
+              "nggak": 1,
+              "buat": 1,
+              "tolong": 1,
+              "cari": 1,
+              "udah": 1,
+              "belum": 1
+            },
+            "intents": {
+              "sapaan": 1,
+              "info_jam": 1,
+              "cek_paket": 1
+            },
+            "intentFeatures": {
+              "sapaan": {
+                "halo": 1,
+                "ping": 1,
+                "p": 1,
+                "selamat": 1,
+                "pagi": 1,
+                "bot": 1
+              },
+              "info_jam": {
+                "jam": 1,
+                "buka": 1,
+                "pos": 1,
+                "kapan": 1,
+                "bisa": 1,
+                "ambil": 1,
+                "paket": 1,
+                "satpam": 1,
+                "sampa": 1,
+                "apa": 1
+              },
+              "cek_paket": {
+                "cek": 1,
+                "paket": 1,
+                "atas": 1,
+                "nama": 1,
+                "ada": 1,
+                "nggak": 1,
+                "buat": 1,
+                "tolong": 1,
+                "cari": 1,
+                "udah": 1,
+                "sampa": 1,
+                "belum": 1
+              }
+            },
+            "featuresToIntent": {
+              "halo": [
+                "sapaan"
+              ],
+              "ping": [
+                "sapaan"
+              ],
+              "p": [
+                "sapaan"
+              ],
+              "selamat": [
+                "sapaan"
+              ],
+              "pagi": [
+                "sapaan"
+              ],
+              "bot": [
+                "sapaan"
+              ],
+              "jam": [
+                "info_jam"
+              ],
+              "buka": [
+                "info_jam"
+              ],
+              "pos": [
+                "info_jam"
+              ],
+              "kapan": [
+                "info_jam"
+              ],
+              "bisa": [
+                "info_jam"
+              ],
+              "ambil": [
+                "info_jam"
+              ],
+              "paket": [
+                "info_jam",
+                "cek_paket"
+              ],
+              "satpam": [
+                "info_jam"
+              ],
+              "sampa": [
+                "info_jam",
+                "cek_paket"
+              ],
+              "apa": [
+                "info_jam"
+              ],
+              "cek": [
+                "cek_paket"
+              ],
+              "atas": [
+                "cek_paket"
+              ],
+              "nama": [
+                "cek_paket"
+              ],
+              "ada": [
+                "cek_paket"
+              ],
+              "nggak": [
+                "cek_paket"
+              ],
+              "buat": [
+                "cek_paket"
+              ],
+              "tolong": [
+                "cek_paket"
+              ],
+              "cari": [
+                "cek_paket"
+              ],
+              "udah": [
+                "cek_paket"
+              ],
+              "belum": [
+                "cek_paket"
+              ]
+            },
+            "neuralNetwork": {
+              "settings": {
+                "locale": "id",
+                "tag": "nlu-id",
+                "keepStopwords": true,
+                "nonefeatureValue": 1,
+                "nonedeltaMultiplier": 1.2,
+                "spellCheck": false,
+                "spellCheckDistance": 1,
+                "filterZeros": true,
+                "log": true
+              },
+              "features": [
+                "halo",
+                "ping",
+                "p",
+                "selamat",
+                "pagi",
+                "bot",
+                "jam",
+                "buka",
+                "pos",
+                "kapan",
+                "bisa",
+                "ambil",
+                "paket",
+                "satpam",
+                "sampa",
+                "apa",
+                "cek",
+                "atas",
+                "nama",
+                "ada",
+                "nggak",
+                "buat",
+                "tolong",
+                "cari",
+                "udah",
+                "belum"
+              ],
+              "intents": [
+                "sapaan",
+                "info_jam",
+                "cek_paket"
+              ],
+              "perceptrons": [
+                [
+                  5.574965476989746,
+                  5.681055545806885,
+                  5.626266956329346,
+                  2.9407269954681396,
+                  2.9407269954681396,
+                  5.556981086730957,
+                  -2.840345621109009,
+                  -2.840345621109009,
+                  -2.840345621109009,
+                  -1.0376461744308472,
+                  -1.0376461744308472,
+                  -1.0376461744308472,
+                  -5.475291728973389,
+                  -0.4732573926448822,
+                  -1.3693397045135498,
+                  -0.4732573926448822,
+                  -1.0267367362976074,
+                  -1.0267367362976074,
+                  -1.0267367362976074,
+                  -1.025712013244629,
+                  -1.025712013244629,
+                  -1.025712013244629,
+                  -1.5198071002960205,
+                  -1.5198071002960205,
+                  -0.848239541053772,
+                  -0.848239541053772,
+                  8.549368921137265
+                ],
+                [
+                  -0.7919995784759521,
+                  -0.7824570536613464,
+                  -0.7727997899055481,
+                  -0.44496455788612366,
+                  -0.44496455788612366,
+                  -0.7588998079299927,
+                  4.381485939025879,
+                  4.381485939025879,
+                  4.381485939025879,
+                  4.198704719543457,
+                  4.198704719543457,
+                  4.198704719543457,
+                  0.8491631746292114,
+                  0.5066255927085876,
+                  -0.5660726428031921,
+                  0.5066255927085876,
+                  -0.6453269720077515,
+                  -0.6453269720077515,
+                  -0.6453269720077515,
+                  -0.6480218172073364,
+                  -0.6480218172073364,
+                  -0.6480218172073364,
+                  -0.8816750049591064,
+                  -0.8816750049591064,
+                  -1.014644742012024,
+                  -1.014644742012024,
+                  0.8252869187048985
+                ],
+                [
+                  -0.9530778527259827,
+                  -0.943081796169281,
+                  -0.9336593151092529,
+                  -0.5837695598602295,
+                  -0.5837695598602295,
+                  -0.9188207387924194,
+                  -0.7050286531448364,
+                  -0.7050286531448364,
+                  -0.7050286531448364,
+                  -2.6699695587158203,
+                  -2.6699695587158203,
+                  -2.6699695587158203,
+                  6.9825439453125,
+                  -0.40436404943466187,
+                  1.835693597793579,
+                  -0.40436404943466187,
+                  2.1205365657806396,
+                  2.1205365657806396,
+                  2.1205365657806396,
+                  2.1202099323272705,
+                  2.1202099323272705,
+                  2.1202099323272705,
+                  3.1761131286621094,
+                  3.1761131286621094,
+                  2.262812852859497,
+                  2.262812852859497,
+                  0.9429517819473857
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    "intentDomains": {},
+    "extraSentences": [
+      [
+        "id",
+        "halo"
+      ],
+      [
+        "id",
+        "ping"
+      ],
+      [
+        "id",
+        "p"
+      ],
+      [
+        "id",
+        "selamat pagi"
+      ],
+      [
+        "id",
+        "bot"
+      ],
+      [
+        "id",
+        "jam buka pos"
+      ],
+      [
+        "id",
+        "kapan bisa ambil paket"
+      ],
+      [
+        "id",
+        "pos satpam buka sampai jam berapa"
+      ],
+      [
+        "id",
+        "cek paket atas nama"
+      ],
+      [
+        "id",
+        "ada paket nggak buat"
+      ],
+      [
+        "id",
+        "tolong cari paket"
+      ],
+      [
+        "id",
+        "paketku udah sampai belum"
+      ]
+    ]
+  },
+  "ner": {
+    "settings": {
+      "tag": "ner",
+      "entityPreffix": "%",
+      "entitySuffix": "%"
+    },
+    "rules": {}
+  },
+  "nlgManager": {
+    "settings": {
+      "tag": "nlg-manager"
+    },
+    "responses": {
+      "id": {
+        "sapaan": [
+          {
+            "answer": "Halo! Saya AI Asisten SIM Paket BBPMP Jateng. Ketik 'cek paket [nama]' untuk melacak paket Anda di pos penjagaan."
+          }
+        ],
+        "info_jam": [
+          {
+            "answer": "Pos penjagaan BBPMP melayani pengambilan paket 24 jam. Namun, disarankan mengambil pada jam kerja (08.00 - 16.00 WIB)."
+          }
+        ]
+      }
+    }
+  },
+  "actionManager": {
+    "settings": {
+      "tag": "action-manager"
+    },
+    "actions": {}
+  },
+  "slotManager": {}
+}

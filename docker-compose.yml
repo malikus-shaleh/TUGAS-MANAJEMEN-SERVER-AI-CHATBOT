@@ -1,0 +1,47 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: sim_paket_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password_tugas_besar
+      MYSQL_DATABASE: manajemen_paket
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./manajemen_paket.sql:/docker-entrypoint-initdb.d/manajemen_paket.sql
+
+  app:
+    image: node:20-slim
+    container_name: sim_paket_app
+    restart: always
+    working_dir: /usr/src/app
+    volumes:
+      - .:/usr/src/app
+    ports:
+      - "3000:3000"
+    environment:
+      - DB_HOST=db
+      - DB_USER=root
+      - DB_PASSWORD=root_password_tugas_besar
+      - DB_NAME=manajemen_paket
+    command: sh -c "npm install && node app.js"
+    depends_on:
+      - db
+
+  ai-ocr:
+    image: python:3.9-slim
+    container_name: sim_paket_ai
+    restart: always
+    volumes:
+      - ./ai_ocr:/app
+    ports:
+      - "5000:5000"
+    command: >
+      sh -c "apt-get update && apt-get install -y tesseract-ocr libgl1 libglib2.0-0 && pip install flask pytesseract Pillow && python /app/main.py"
+    depends_on:
+      - app
+
+volumes:
+  db_data:
